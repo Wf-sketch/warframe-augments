@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Warframe Augments Interativo</title>
+
+<style>
+body {
+  font-family: 'Arial', sans-serif;
+  background: #05060a;
+  color: #fff;
+  margin: 0;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #00e0ff;
+  text-shadow: 0 0 8px #00e0ff;
+}
+
+.warframe-block {
+  background: rgba(10, 10, 14, 0.85);
+  border-radius: 12px;
+  padding: 18px 22px;
+  margin-bottom: 25px;
+  box-shadow: 0 0 18px rgba(0, 224, 255, 0.25);
+  backdrop-filter: blur(4px);
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.warframe-img {
+  width: 160px;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 0 12px rgba(0, 224, 255, 0.4);
+}
+
+.warframe-name {
+  font-size: 1.6em;
+  font-weight: bold;
+  margin-bottom: 12px;
+  color: #00e0ff;
+  text-shadow: 0 0 6px #00e0ff;
+}
+
+.augment-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.augment-item {
+  padding: 10px 14px;
+  margin: 6px 0;
+  background: rgba(20,20,20,0.9);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  border-left: 4px solid #00e0ff;
+}
+
+.augment-item:hover {
+  background: #00e0ff;
+  color: #111;
+}
+
+/* Tooltip UI */
+.tooltip-box {
+  position: absolute;
+  background: rgba(15, 15, 20, 0.92);
+  color: #dfe6ff;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  max-width: 280px;
+  border: 1px solid rgba(120, 180, 255, 0.6);
+  box-shadow: 0 0 12px rgba(80, 150, 255, 0.45), inset 0 0 8px rgba(80, 150, 255, 0.25);
+  backdrop-filter: blur(4px);
+  z-index: 9999;
+  pointer-events: none;
+  animation: tooltipFade 0.15s ease-out;
+}
+
+@keyframes tooltipFade {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Warframe Augments Interativo</h1>
+
+<div class="warframe-block">
+  <img class="warframe-img" 
+       src="https://static.wikia.nocookie.net/warframe/images/8/80/ExcaliburNewLook.png/revision/latest?cb=20211202001317"
+       alt="Excalibur">
+
+  <div>
+    <div class="warframe-name">Excalibur</div>
+
+    <ul class="augment-list">
+      <li class="augment-item"
+          data-sound="https://static.wikia.nocookie.net/warframe/images/7/7f/SlashDash.ogg"
+          data-tooltip="Inimigos atingidos por Slash Dash têm seus buffs removidos.">
+          Purging Slash
+      </li>
+
+      <li class="augment-item"
+          data-sound="https://static.wikia.nocookie.net/warframe/images/4/4a/RadialJavelin.ogg"
+          data-tooltip="Aumenta dano e concede bônus por inimigo atingido.">
+          Furious Javelin
+      </li>
+    </ul>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.augment-item').forEach(item => {
+
+    item.addEventListener('mouseenter', function () {
+        // Tooltip
+        const tooltip = document.createElement('div');
+        tooltip.className = 'tooltip-box';
+        tooltip.innerText = this.dataset.tooltip || '';
+        document.body.appendChild(tooltip);
+
+        const rect = this.getBoundingClientRect();
+        tooltip.style.left = rect.left + window.scrollX + 'px';
+        tooltip.style.top = rect.top + window.scrollY - tooltip.offsetHeight - 10 + 'px';
+
+        this._tooltip = tooltip;
+
+        // Som real da habilidade
+        const soundUrl = this.dataset.sound;
+        if (soundUrl) {
+            const audio = new Audio(soundUrl);
+            audio.volume = 0.5;
+            audio.play().catch(() => {});
+        }
+    });
+
+    item.addEventListener('mouseleave', function () {
+        if (this._tooltip) {
+            this._tooltip.remove();
+            this._tooltip = null;
+        }
+    });
+  });
+});
+</script>
+
+</body>
+</html>
